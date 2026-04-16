@@ -1,0 +1,190 @@
+# Privacy Policy — Sweepify
+
+**Last updated:** 2026-04-16
+**App:** Sweepify (`com.tidymail.app`)
+**Developer:** Amrit Natarajan
+**Contact:** sushant.bhandi94@gmail.com
+
+Sweepify is an Android app that helps you clean your Gmail inbox, manage
+on-device storage, and spot forgotten subscriptions and leaked accounts.
+This policy explains exactly what data Sweepify touches, where it lives,
+and what control you have over it.
+
+**The short version.** Sweepify runs on your phone. It reads Gmail *metadata*
+(subject lines, sender, size, dates — not email bodies), caches it locally,
+and classifies it so you can review and clean. Nothing about your email
+is ever sent to a Sweepify server, because there is no Sweepify server.
+
+---
+
+## 1. Data Sweepify reads
+
+### 1.1 Google account data (only when you sign in)
+
+With the Google permissions you grant during sign-in, Sweepify reads:
+
+- **Your email address** — shown on the dashboard so you know which account
+  is connected.
+- **Gmail metadata** — `Subject`, `From`, `Date`, `List-Unsubscribe`, size
+  estimate, labels, snippet (the ~200-character preview Gmail itself
+  provides). Sweepify **does not read email bodies**.
+- **Gmail actions** — Sweepify sends emails to Trash only after your
+  explicit confirmation. It never sends email on your behalf.
+- **Google Drive quota and file list** — if you separately grant the Drive
+  scope, Sweepify reads your storage usage and lists files so it can help
+  you clear space. Sweepify does not read file contents.
+
+Sweepify uses Google OAuth 2.0 for authentication. Google's own privacy
+policy applies to the authentication itself:
+https://policies.google.com/privacy
+
+### 1.2 Device data
+
+Sweepify reads data about your device to power the File Manager:
+
+- **Storage usage** — total / free bytes on internal + removable storage
+- **RAM usage** — reported by Android's `ActivityManager`
+- **Battery level, temperature, charging state** — from
+  `ACTION_BATTERY_CHANGED`
+- **Network type** — Wi-Fi vs cellular, reported link speed
+- **Media file metadata** (only if you grant `READ_MEDIA_*` permissions) —
+  file names, sizes, MIME types of photos, videos, and audio on your
+  device. Sweepify does not open or transmit the files themselves.
+- **App usage history** (only if you grant `PACKAGE_USAGE_STATS` via system
+  Settings) — last-opened timestamps and installed sizes for apps, used
+  by the "Unused apps" cleanup tool.
+
+### 1.3 Advertising identifiers
+
+Sweepify shows rewarded ads via Google AdMob. AdMob collects:
+
+- Android advertising ID (resettable by you in system Settings)
+- Coarse location (derived from IP)
+- Basic device information
+
+This is governed by Google's own privacy policy:
+https://policies.google.com/technologies/ads
+
+### 1.4 Breach check lookups
+
+When Sweepify checks whether your email address appears in known data
+breaches, it sends **only your email address** to the public
+[XposedOrNot API](https://xposedornot.com/). No password, no message
+content. XposedOrNot's privacy policy:
+https://xposedornot.com/privacy
+
+---
+
+## 2. Where your data lives
+
+All Gmail and device data Sweepify reads is stored **on your phone only**:
+
+- **SQLite database** (inside the app's private storage) — cached email
+  metadata so you can browse without hitting Gmail repeatedly
+- **DataStore preferences** — your coin balance, feature unlock flags,
+  classifier version, and similar app state
+
+Sweepify does not operate any server. Your data is not uploaded to us,
+analyzed by us, or shared with third parties for advertising beyond what
+Google AdMob inherently collects for ad serving.
+
+---
+
+## 3. Permissions Sweepify requests
+
+| Permission | Why |
+|---|---|
+| Gmail `modify` scope | Read metadata, move emails to Trash on your command |
+| Drive `file` scope (optional) | Show storage usage + list files for cleanup |
+| `INTERNET` | Gmail / Drive / AdMob / breach-check API calls |
+| `ACCESS_NETWORK_STATE` | Show Wi-Fi vs cellular on the File Manager page |
+| `POST_NOTIFICATIONS` | Show the daily smart cleanup digest (only after you opt in via a soft prompt, never on first launch) |
+| `READ_MEDIA_IMAGES / VIDEO / AUDIO` (Android 13+) | Storage-breakdown tiles + bulky/duplicate scan; never transmitted |
+| `READ_EXTERNAL_STORAGE` (Android ≤12) | Same as above |
+| `PACKAGE_USAGE_STATS` (Settings-granted) | Detect unused apps for the uninstall-suggestion tool |
+| `GET_ACCOUNTS` | Google sign-in flow |
+
+You can revoke any of these at any time in Android system Settings →
+Apps → Sweepify → Permissions, or in your Google account at
+https://myaccount.google.com/permissions .
+
+---
+
+## 4. Your rights and controls
+
+- **Review** — every email Sweepify plans to delete goes through a
+  preview screen where you confirm individually or in bulk.
+- **Protected emails** — classified Banking, Job Documents, Personal, and
+  Starred messages are marked Protected and cannot be bulk-deleted
+  without your explicit override.
+- **Unsubscribe** — Sweepify uses only the `List-Unsubscribe` header the
+  sender provides. Sweepify never impersonates you or sends emails.
+- **Delete your data** — clearing app data (Settings → Apps → Sweepify →
+  Storage → Clear data) wipes every byte Sweepify has cached.
+- **Revoke access** — visit https://myaccount.google.com/permissions ,
+  find Sweepify, and revoke. Your Gmail and Drive are untouched.
+- **Uninstall** — removes the app and all its local data entirely.
+
+---
+
+## 5. Children's privacy
+
+Sweepify is not directed to children under 13. If we become aware that a
+child under 13 has signed in, we will advise deletion. However, since
+Sweepify stores nothing on a server, deletion is effectively immediate
+when the app is uninstalled or data cleared.
+
+---
+
+## 6. Third-party services used
+
+| Service | Purpose | Their policy |
+|---|---|---|
+| Google OAuth / Gmail / Drive APIs | Authentication + Gmail / Drive access | https://policies.google.com/privacy |
+| Google AdMob | Rewarded video ads | https://policies.google.com/technologies/ads |
+| Google Play Billing (future) | Sweepify Pro subscriptions | https://policies.google.com/privacy |
+| XposedOrNot | Data breach lookups | https://xposedornot.com/privacy |
+
+---
+
+## 7. Security
+
+- All network traffic uses HTTPS / TLS.
+- OAuth tokens are stored in Android's `AccountManager`, the same secure
+  store Google's own apps use.
+- The app's signing certificate is pinned at startup via Sweepify's
+  tamper-check so a repackaged/modified APK refuses to run.
+
+No system is 100% secure. Because Sweepify stores nothing on a server,
+the most effective security control you have is to keep your phone
+itself secure (screen lock, Find My Device, encrypted backups).
+
+---
+
+## 8. Limits of our responsibility
+
+Sweepify classifies emails using deterministic rules. It does its best
+to protect important messages via the Protected-by-default categories
+and heuristics, but **you are solely responsible for the emails you
+choose to delete**. Every bulk deletion shows a confirmation screen
+with a disclaimer and a mandatory acknowledgement checkbox before it
+proceeds.
+
+---
+
+## 9. Changes to this policy
+
+If we materially change what Sweepify reads, stores, or does, we will
+update this document and the "Last updated" date at the top. For
+significant changes, you may see an in-app notice at the top of the
+dashboard.
+
+---
+
+## 10. Contact
+
+For privacy questions, data-deletion requests, or to report abuse:
+
+**Email:** sushant.bhandi94@gmail.com
+
+We respond within 7 business days.
